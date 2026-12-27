@@ -1,0 +1,9 @@
+{
+  "name": "AYNI — La Coopérative Musicale des Communs (en préfiguration)",
+  "short_name": "AYNI",
+  "description": "Écoute émancipatrice, Mode Loupe MIR Décolonial, Social Strand System et liens directs 0 % commission.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F141D",
+  "theme_color": "#B8292F"
+}

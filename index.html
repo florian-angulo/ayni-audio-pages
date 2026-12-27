@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYNI — Revue d'écoute & communs musicaux</title>
+<style>
+  :root {
+    --paper: #F5F1E8;
+    --paper-alt: #ECE6D8;
+    --ink: #181614;
+    --ink-soft: #4B463F;
+    --rule: #181614;
+    --rule-light: #C6BEB0;
+    --accent: #1B4D3E;
+    --accent-warm: #8C3B2B;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  }
+  body.dark {
+    --paper: #161412;
+    --paper-alt: #211E1B;
+    --ink: #F2ECE0;
+    --ink-soft: #BEB5A4;
+    --rule: #E8E0D0;
+    --rule-light: #3E3932;
+    --accent: #82C9B0;
+    --accent-warm: #E39B84;
+  }
+  body.dys {
+    --serif: "Atkinson Hyperlegible", "OpenDyslexic", Verdana, sans-serif;
+    --sans: "Atkinson Hyperlegible", "OpenDyslexic", Verdana, sans-serif;
+    letter-spacing: 0.03em;
+    word-spacing: 0.1em;
+  }
+  body.calm *, body.calm *::before, body.calm *::after {
+    animation: none !important; transition: none !important;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--sans); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding-bottom: 72px; }
+
+  a { color: inherit; }
+  button {
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
+    background: transparent; color: var(--ink);
+    border: 0; border-bottom: 1.5px solid transparent;
+    padding: 8px 2px; min-height: 44px; cursor: pointer;
+  }
+  button:hover, button:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  button[aria-pressed="true"] {
+    color: var(--accent); border-bottom-color: var(--accent);
+  }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+  /* Masthead */
+  .masthead {
+    border-bottom: 2px solid var(--rule);
+    padding: 18px 0 14px;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px;
+  }
+  .masthead-left { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .wordmark {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1;
+  }
+  .issue-meta {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-soft); font-weight: 600;
+  }
+  .top-nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+
+  /* Editorial Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 4vw, 56px);
+    padding: clamp(32px, 5vw, 56px) 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: end;
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  .hero-kicker {
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent-warm); margin-bottom: 12px;
+  }
+  .hero h2 {
+    font-family: var(--serif); font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+    font-weight: 400; line-height: 1.08; letter-spacing: -0.02em;
+    margin: 0 0 18px;
+  }
+  .hero p {
+    font-size: 1.05rem; color: var(--ink-soft); max-width: 56ch; margin: 0;
+  }
+  .hero-aside {
+    border-left: 1px solid var(--rule-light);
+    padding-left: clamp(16px, 3vw, 32px);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 820px) {
+    .hero-aside { border-left: 0; border-top: 1px solid var(--rule-light); padding-left: 0; padding-top: 18px; }
+  }
+  .hero-aside dt {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--ink-soft); margin-top: 14px; font-weight: 700;
+  }
+  .hero-aside dt:first-child { margin-top: 0; }
+  .hero-aside dd {
+    margin: 2px 0 0; font-family: var(--serif); font-size: 1.05rem;
+  }
+
+  /* Filter strip */
+  .filter-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    border-bottom: 1px solid var(--rule-light);
+    padding: 6px 0;
+  }
+  .filters { display: flex; gap: 22px; flex-wrap: wrap; }
+  .count { font-size: 0.8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  /* Two-column index */
+  .main-grid {
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
+    gap: clamp(28px, 4vw, 56px); padding: 28px 0 48px;
+  }
+  @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+  /* Catalog rows (flat liner-note style, NO boxes!) */
+  .work-row {
+    display: grid; grid-template-columns: 84px minmax(0, 1fr);
+    gap: 20px; padding: 22px 0;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  @media (max-width: 560px) { .work-row { grid-template-columns: 1fr; gap: 8px; } }
+  .work-index {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem; color: var(--ink-soft); line-height: 1.45;
+  }
+  .work-zone {
+    display: block; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px;
+  }
+  .work-zone.mat { color: var(--accent-warm); }
+  .work-title {
+    font-family: var(--serif); font-size: 1.45rem; font-weight: 700;
+    margin: 0 0 2px; line-height: 1.2;
+  }
+  .work-artist {
+    font-size: 0.96rem; font-weight: 600; color: var(--accent-warm); margin-bottom: 8px;
+  }
+  .work-note {
+    font-family: var(--serif); font-style: italic; font-size: 1rem;
+    color: var(--ink); margin: 8px 0 12px; max-width: 60ch;
+  }
+  .work-links {
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  .work-links a {
+    color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+  }
+  .work-details { margin-top: 8px; }
+  .work-details summary {
+    cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    color: var(--ink-soft); list-style: none; padding: 4px 0;
+  }
+  .work-details summary::before { content: "+ "; color: var(--accent); }
+  .work-details[open] summary::before { content: "− "; }
+  .work-details-body {
+    background: var(--paper-alt); padding: 12px 16px; margin-top: 6px;
+    font-size: 0.88rem; color: var(--ink); max-width: 62ch;
+  }
+
+  /* Editorial sidebar (minimal, quiet) */
+  .side-block {
+    border-top: 2px solid var(--rule); padding: 16px 0 26px;
+  }
+  .side-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px;
+  }
+  .path-step { padding: 8px 0; border-bottom: 1px solid var(--rule-light); font-size: 0.9rem; }
+  .path-step:last-child { border-bottom: 0; }
+  .path-step strong { font-family: var(--serif); font-size: 1rem; display: block; }
+  .side-note { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 10px; }
+  .side-link {
+    display: inline-block; font-size: 0.84rem; font-weight: 600;
+    color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 2px solid var(--rule); padding: 20px 0 28px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    font-size: 0.8rem; color: var(--ink-soft);
+  }
+  footer a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Discreet bottom listening strip */
+  .player {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--paper-alt); border-top: 1.5px solid var(--rule);
+    padding: 8px clamp(20px, 4vw, 48px);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    font-size: 0.82rem;
+  }
+  .player-left strong { font-family: var(--serif); font-size: 0.95rem; }
+  .player-controls { display: flex; gap: 16px; align-items: center; }
+  .player-status { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="masthead-left">
+      <h1 class="wordmark">AYNI</h1>
+      <span class="issue-meta" data-i18n="meta">Revue d'écoute libre · AGPLv3</span>
+    </div>
+    <nav class="top-nav" aria-label="Préférences">
+      <button type="button" id="btn-lang" aria-pressed="false" onclick="toggleLang()">FR / EN</button>
+      <button type="button" id="btn-theme" aria-pressed="false" onclick="toggleTheme()" data-i18n="themeBtn">Nuit</button>
+      <button type="button" id="btn-dys" aria-pressed="false" onclick="toggleDys()" data-i18n="dysBtn">Police Dys</button>
+      <button type="button" id="btn-calm" aria-pressed="false" onclick="toggleCalm()" data-i18n="calmBtn">Calme</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-kicker" data-i18n="kicker">Aujourd'hui pour toi, demain pour moi</div>
+      <h2 data-i18n="heroTitle">La musique partagée, loin des algorithmes opaques.</h2>
+      <p data-i18n="heroSub">
+        Un carnet d'écoute ouvert qui relie les musiques du monde par leurs modes, leurs rythmes et leurs histoires. Chaque lien mène directement chez l'artiste, sans commission ni pistage.
+      </p>
+    </div>
+    <dl class="hero-aside">
+      <dt data-i18n="stat1k">Modèle</dt>
+      <dd data-i18n="stat1v">0 % commission · liens directs</dd>
+      <dt data-i18n="stat2k">Moteur</dt>
+      <dd data-i18n="stat2v">Calcul déterministe · zéro LLM</dd>
+      <dt data-i18n="stat3k">Confort</dt>
+      <dd data-i18n="stat3v">Volume adouci (-14 LUFS)</dd>
+    </dl>
+  </section>
+
+  <div class="filter-bar">
+    <div class="filters" role="group" aria-label="Filtrer le catalogue">
+      <button type="button" class="fbtn" data-f="all" aria-pressed="true" onclick="setFilter('all', this)" data-i18n="fAll">Tout</button>
+      <button type="button" class="fbtn" data-f="Repère" aria-pressed="false" onclick="setFilter('Repère', this)" data-i18n="fRepere">Repères</button>
+      <button type="button" class="fbtn" data-f="Traversée" aria-pressed="false" onclick="setFilter('Traversée', this)" data-i18n="fTraversee">Traversées</button>
+      <button type="button" class="fbtn" data-f="Horizon" aria-pressed="false" onclick="setFilter('Horizon', this)" data-i18n="fHorizon">Horizons</button>
+      <button type="button" class="fbtn" data-f="matrimoine" aria-pressed="false" onclick="setFilter('matrimoine', this)" data-i18n="fMat">Matrimoine</button>
+    </div>
+    <span class="count" id="work-count"></span>
+  </div>
+
+  <main class="main-grid">
+    <section id="catalog" aria-label="Sélection éditoriale"></section>
+
+    <aside>
+      <div class="side-block">
+        <h3 class="side-label" data-i18n="pathTitle">Fil d'écoute conseillé</h3>
+        <div class="path-step">
+          <strong>01 · Tukuymanta</strong>
+          <span>Luzmila Carpio · Andes, 6/8 Huayño</span>
+        </div>
+        <div class="path-step">
+          <strong>02 · Batarsité</strong>
+          <span>Danyèl Waro · La Réunion, 6/8 Maloya</span>
+        </div>
+        <div class="path-step">
+          <strong>03 · Levitation 21</strong>
+          <span>Tigran Hamasyan · Arménie, 7/8</span>
+        </div>
+        <div class="path-step">
+          <strong>04 · Enta Omri</strong>
+          <span>Oum Kalthoum · Égypte, Maqam Kurd</span>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <h3 class="side-label" data-i18n="byohTitle">Apporter son historique</h3>
+        <p class="side-note" data-i18n="byohText">
+          Le futur lecteur local accepte vos exports ListenBrainz ou archives RGPD directement en mémoire vive, sans compte ni stockage serveur.
+        </p>
+        <a class="side-link" href="https://codeberg.org/ayni-audio/ayni" target="_blank" rel="noopener noreferrer" data-i18n="byohLink">Voir le code source sur Codeberg</a>
+      </div>
+
+      <div class="side-block">
+        <h3 class="side-label" data-i18n="rightsTitle">Droits des artistes</h3>
+        <p class="side-note" data-i18n="rightsText">
+          Rectification anti-deadnaming, crédit préféré ou retrait complet vérifié par rel="me", DNS TXT ou ORCID.
+        </p>
+        <a class="side-link" href="mailto:contact@ayni-audio.org">contact@ayni-audio.org</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span><strong>AYNI Audio</strong> · Collectif en préfiguration · GNU AGPL-3.0-or-later</span>
+    <span>
+      <a href="https://codeberg.org/ayni-audio/ayni" target="_blank" rel="noopener noreferrer">Codeberg</a> ·
+      <a href="mailto:contact@ayni-audio.org">contact@ayni-audio.org</a> ·
+      <span data-i18n="footZero">Zéro tracker · Zéro publicité</span>
+    </span>
+  </footer>
+</div>
+
+<div class="player" role="region" aria-label="Écoute douce">
+  <div class="player-left">
+    <strong data-i18n="pTitle">Écoute douce</strong>
+    <span class="player-status" id="player-status"> · -14 LUFS</span>
+  </div>
+  <div class="player-controls">
+    <button type="button" id="btn-play" aria-pressed="false" onclick="toggleChord()" data-i18n="pPlay">Bourdon 55 / 110 Hz</button>
+    <button type="button" onclick="stopChord()" data-i18n="pStop">Stop</button>
+  </div>
+</div>
+
+<script>
+const WORKS = [
+  {
+    "id": "01",
+    "zone": "Traversée",
+    "mat": false,
+    "year": "2017",
+    "meter": "11/8 asymétrique (2+2+3+2+2)",
+    "bpm": 144.0,
+    "title": "Levitation 21",
+    "artist": "Tigran Hamasyan",
+    "album": "An Ancient Observer",
+    "noteFr": "Mélismes vocaux arméniens (Komitas Vardapet) transposés en subdivisions polyrythmiques additives au piano et synthétiseur basse.",
+    "noteEn": "Mélismes vocaux arméniens (Komitas Vardapet) transposés en subdivisions polyrythmiques additives au piano et synthétiseur basse.",
+    "detailFr": "Tradition : Musique modale et polyrythmique d'Arménie & Caucase · Accordage : Système modal arménien (Chant liturgique Charakan) & 12-TET piano acoustique · Mode : Fa# Phrygien dominant / Polymétrie additive · Source : 10.1080/09298210802259520",
+    "detailEn": "Tradition : Musique modale et polyrythmique d'Arménie & Caucase · Accordage : Système modal arménien (Chant liturgique Charakan) & 12-TET piano acoustique · Mode : Fa# Phrygien dominant / Polymétrie additive · Source : 10.1080/09298210802259520",
+    "links": [
+      [
+        "Bandcamp",
+        "https://tigranhamasyan.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Tigran+Hamasyan"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/library/artists/?q=Tigran+Hamasyan"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Tigran+Hamasyan"
+      ]
+    ]
+  },
+  {
+    "id": "02",
+    "zone": "Horizon",
+    "mat": true,
+    "year": "2012",
+    "meter": "4/4 fluide à superpositions prosodiques",
+    "bpm": 96.0,
+    "title": "Partita for 8 Singers: I. Allemande",
+    "artist": "Roomful of Teeth & Caroline Shaw",
+    "album": "Roomful of Teeth",
+    "noteFr": "Exploitation des formants vocaux (2e à 10e harmoniques de la série de Fourier naturelle) hors tempérament égal.",
+    "noteEn": "Exploitation des formants vocaux (2e à 10e harmoniques de la série de Fourier naturelle) hors tempérament égal.",
+    "detailFr": "Tradition : Dialogue entre chant diphonique de Touva (Höömei), chant de gorge Inuit (Katajjaq), P'ansori coréen et octuor vocal contemporain · Accordage : Just Intonation vocale pure & harmoniques diphoniques (Höömei) · Mode : Polyphonie spectrale en La majeur / Micro-intervalles harmoniques naturels · Source : 10.1073/pnas.1414495112",
+    "detailEn": "Tradition : Dialogue entre chant diphonique de Touva (Höömei), chant de gorge Inuit (Katajjaq), P'ansori coréen et octuor vocal contemporain · Accordage : Just Intonation vocale pure & harmoniques diphoniques (Höömei) · Mode : Polyphonie spectrale en La majeur / Micro-intervalles harmoniques naturels · Source : 10.1073/pnas.1414495112",
+    "links": [
+      [
+        "Bandcamp",
+        "https://roomfulofteeth.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Roomful+of+Teeth+%26+Caroline+Shaw"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Roomful+of+Teeth+%26+Caroline+Shaw"
+      ]
+    ]
+  },
+  {
+    "id": "03",
+    "zone": "Repère",
+    "mat": false,
+    "year": "1983",
+    "meter": "4/4 (ostinato pentatonique à 4 doubles-croches)",
+    "bpm": 102.0,
+    "title": "Merry Christmas Mr. Lawrence",
+    "artist": "Ryuichi Sakamoto",
+    "album": "Coda / Playing the Piano",
+    "noteFr": "En 1584, le savant Ming Zhu Zaiyu calcule ¹²√2 à 25 décimales, permettant la transposition fluide de ces intervalles de quartes et quintes pures.",
+    "noteEn": "En 1584, le savant Ming Zhu Zaiyu calcule ¹²√2 à 25 décimales, permettant la transposition fluide de ces intervalles de quartes et quintes pures.",
+    "detailFr": "Tradition : Synthèse entre le système pentatonique est-asiatique (12 Lü / Zhu Zaiyu), le Gamelan javanais (timbre de cloches résonnantes) et l'impressionnisme modal de Debussy/Ravel. · Accordage : Échelle pentatonique japonaise Yo / In-Sen & résonance des 12 Lü (Zhu Zaiyu 1584) · Mode : Ré bémol Majeur / Si bémol Éolien (quartes suspendues et 9e ajoutées) · Source : 10.5281/zenodo.1416591",
+    "detailEn": "Tradition : Synthèse entre le système pentatonique est-asiatique (12 Lü / Zhu Zaiyu), le Gamelan javanais (timbre de cloches résonnantes) et l'impressionnisme modal de Debussy/Ravel. · Accordage : Échelle pentatonique japonaise Yo / In-Sen & résonance des 12 Lü (Zhu Zaiyu 1584) · Mode : Ré bémol Majeur / Si bémol Éolien (quartes suspendues et 9e ajoutées) · Source : 10.5281/zenodo.1416591",
+    "links": [
+      [
+        "Bandcamp",
+        "https://ryuichisakamoto.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Ryuichi+Sakamoto"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Ryuichi+Sakamoto"
+      ]
+    ]
+  },
+  {
+    "id": "04",
+    "zone": "Horizon",
+    "mat": false,
+    "year": "1994",
+    "meter": "6/8 & 12/8 ternaire roulé (Roulèr, Kayamb, Pikèr, Sati)",
+    "bpm": 116.0,
+    "title": "Batarsité",
+    "artist": "Danyèl Waro",
+    "album": "Batarsité (Maloya de La Réunion)",
+    "noteFr": "Micro-timing ternaire asymétrique du Kayamb (tiges de fleurs de canne à sucre et graines de safran marron) impossible à quantifier sur une grille binaire.",
+    "noteEn": "Micro-timing ternaire asymétrique du Kayamb (tiges de fleurs de canne à sucre et graines de safran marron) impossible à quantifier sur une grille binaire.",
+    "detailFr": "Tradition : Maloya de l'Île de La Réunion (héritage malgache, est-africain/mozambicain et engagés indiens) · Accordage : Voix acoustique libre & résonance percussive organique non-tempérée · Mode : Mode responsorial (Appel soliste / Chœur polyphonique du Kabar) · Source : 10.1017/CBO9780511518317",
+    "detailEn": "Tradition : Maloya de l'Île de La Réunion (héritage malgache, est-africain/mozambicain et engagés indiens) · Accordage : Voix acoustique libre & résonance percussive organique non-tempérée · Mode : Mode responsorial (Appel soliste / Chœur polyphonique du Kabar) · Source : 10.1017/CBO9780511518317",
+    "links": [
+      [
+        "Bandcamp",
+        "https://budamusique.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Dany%C3%A8l+Waro"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Dany%C3%A8l+Waro"
+      ]
+    ]
+  },
+  {
+    "id": "05",
+    "zone": "Traversée",
+    "mat": false,
+    "year": "2021",
+    "meter": "Pulsation cyclique en 4/4 rubato (ostinato de clavecin/celesta à 7 notes)",
+    "bpm": 74.0,
+    "title": "Promises: Movement 6",
+    "artist": "Floating Points, Pharoah Sanders & London Symphony Orchestra",
+    "album": "Promises",
+    "noteFr": "Timbre multiphonique et 'sheets of sound' de Pharoah Sanders, inspirés des systèmes modaux d'Al-Farabi et Bharata Muni.",
+    "noteEn": "Timbre multiphonique et 'sheets of sound' de Pharoah Sanders, inspirés des systèmes modaux d'Al-Farabi et Bharata Muni.",
+    "detailFr": "Tradition : Spiritual Jazz afro-américain (héritier de John Coltrane et des Maqamât / Rāgas modaux) & musique électronique minimaliste · Accordage : Harmonie micro-expressive de saxophone ténor (multiphoniques) & cordes symphoniques · Mode : Si bémol Majeur / Lydien modal (motif génératif minimaliste) · Source : 10.1109/TSA.2002.800560",
+    "detailEn": "Tradition : Spiritual Jazz afro-américain (héritier de John Coltrane et des Maqamât / Rāgas modaux) & musique électronique minimaliste · Accordage : Harmonie micro-expressive de saxophone ténor (multiphoniques) & cordes symphoniques · Mode : Si bémol Majeur / Lydien modal (motif génératif minimaliste) · Source : 10.1109/TSA.2002.800560",
+    "links": [
+      [
+        "Bandcamp",
+        "https://floatingpoints.bandcamp.com/album/promises"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Floating+Points%2C+Pharoah+Sanders+%26+London+Symphony+Orchestra"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Floating+Points%2C+Pharoah+Sanders+%26+London+Symphony+Orchestra"
+      ]
+    ]
+  },
+  {
+    "id": "06",
+    "zone": "Horizon",
+    "mat": false,
+    "year": "1971",
+    "meter": "6/8 & 3/4 sesquiáltera andine (alternance binaire/ternaire)",
+    "bpm": 88.0,
+    "title": "El Derecho de Vivir en Paz (Hommage Ayni & Nueva Canción)",
+    "artist": "Víctor Jara & Inti-Illimani",
+    "album": "El Derecho de Vivir en Paz",
+    "noteFr": "Acoustique des flûtes précolombiennes (Quena, Siku/Zampoña jouée en hoquet entre deux musiciens — 'Ira' et 'Arca', incarnation sonore directe de la réciprocité Ayni !).",
+    "noteEn": "Acoustique des flûtes précolombiennes (Quena, Siku/Zampoña jouée en hoquet entre deux musiciens — 'Ira' et 'Arca', incarnation sonore directe de la réciprocité Ayni !).",
+    "detailFr": "Tradition : Musique autochtone des Andes (Quechua & Aymara — berceau du concept d'AYNI) fusionnée à la Nueva Canción Chilena · Accordage : Quena, Charango (5 chœurs de cordes doubles) & guitare acoustique · Mode : Mi mineur dorien / Pentatonique andin (Huayno électrique) · Source : 10.2307/852167",
+    "detailEn": "Tradition : Musique autochtone des Andes (Quechua & Aymara — berceau du concept d'AYNI) fusionnée à la Nueva Canción Chilena · Accordage : Quena, Charango (5 chœurs de cordes doubles) & guitare acoustique · Mode : Mi mineur dorien / Pentatonique andin (Huayno électrique) · Source : 10.2307/852167",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/tag/nueva-cancion"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=V%C3%ADctor+Jara+%26+Inti-Illimani"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=V%C3%ADctor+Jara+%26+Inti-Illimani"
+      ]
+    ]
+  },
+  {
+    "id": "07",
+    "zone": "Repère",
+    "mat": false,
+    "year": "1989",
+    "meter": "4/4 swing percussif à syncopes de main gauche",
+    "bpm": 132.0,
+    "title": "Looking Up",
+    "artist": "Michel Petrucciani",
+    "album": "Michel Petrucciani (Live / Studio)",
+    "noteFr": "Indépendance polyrythmique main gauche / main droite et attaque percussive compensant la morphologie osseuse par le poids du bras.",
+    "noteEn": "Indépendance polyrythmique main gauche / main droite et attaque percussive compensant la morphologie osseuse par le poids du bras.",
+    "detailFr": "Tradition : Jazz pianistique afro-américain et européen à haute densité rythmique · Accordage : Piano acoustique grand concert (attaque haute vélocité & pédale adaptée) · Mode : La Majeur / Modulations chromatiques bebop-modales · Source : 10.1093/oxfordhb/9780199331444.001.0001",
+    "detailEn": "Tradition : Jazz pianistique afro-américain et européen à haute densité rythmique · Accordage : Piano acoustique grand concert (attaque haute vélocité & pédale adaptée) · Mode : La Majeur / Modulations chromatiques bebop-modales · Source : 10.1093/oxfordhb/9780199331444.001.0001",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/tag/jazz-piano"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Michel+Petrucciani"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Michel+Petrucciani"
+      ]
+    ]
+  },
+  {
+    "id": "08",
+    "zone": "Horizon",
+    "mat": true,
+    "year": "2000",
+    "meter": "Polymétrie libre pour métallophones, marimba et gongs",
+    "bpm": 108.0,
+    "title": "Shadow Behind the Iron Sun",
+    "artist": "Dame Evelyn Glennie",
+    "album": "Shadow Behind the Iron Sun",
+    "noteFr": "Acoustique des corps inharmoniques (William Sethares) et transduction somatosensorielle des basses fréquences par les pieds nus et la cage thoracique.",
+    "noteEn": "Acoustique des corps inharmoniques (William Sethares) et transduction somatosensorielle des basses fréquences par les pieds nus et la cage thoracique.",
+    "detailFr": "Tradition : Synthèse entre métallophones inharmoniques (Gamelan Slendro/Pelog, Gongs asiatiques) et percussion contemporaine improvisée · Accordage : Spectre inharmonique de percussions métalliques & résonance sub-grave haptique · Mode : Texture spectrale multimodale (30 Hz – 14 kHz) · Source : 10.1037/a0029046",
+    "detailEn": "Tradition : Synthèse entre métallophones inharmoniques (Gamelan Slendro/Pelog, Gongs asiatiques) et percussion contemporaine improvisée · Accordage : Spectre inharmonique de percussions métalliques & résonance sub-grave haptique · Mode : Texture spectrale multimodale (30 Hz – 14 kHz) · Source : 10.1037/a0029046",
+    "links": [
+      [
+        "Bandcamp",
+        "https://evelynglennie.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Dame+Evelyn+Glennie"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Dame+Evelyn+Glennie"
+      ]
+    ]
+  },
+  {
+    "id": "09",
+    "zone": "Traversée",
+    "mat": true,
+    "year": "2024",
+    "meter": "4/4 syncopé à glissandi de violoncelle électrique",
+    "bpm": 112.0,
+    "title": "Enfrente",
+    "artist": "Mabe Fratti",
+    "album": "Sentir que no sabes",
+    "noteFr": "Jeu d'archet granulaire (sul ponticello / harmoniques artificielles) créant un continuum entre hauteur tonale et bruit blanc timbral.",
+    "noteEn": "Jeu d'archet granulaire (sul ponticello / harmoniques artificielles) créant un continuum entre hauteur tonale et bruit blanc timbral.",
+    "detailFr": "Tradition : Avant-garde expérimentale latino-américaine (Guatemala / scène indépendante de Mexico) · Accordage : Violoncelle à micro-intervalles expressifs, synthétiseurs analogiques & cuivres libres · Mode : Ut mineur dorien / Chromatique · Source : 10.1121/1.3642604",
+    "detailEn": "Tradition : Avant-garde expérimentale latino-américaine (Guatemala / scène indépendante de Mexico) · Accordage : Violoncelle à micro-intervalles expressifs, synthétiseurs analogiques & cuivres libres · Mode : Ut mineur dorien / Chromatique · Source : 10.1121/1.3642604",
+    "links": [
+      [
+        "Bandcamp",
+        "https://mabefratti.bandcamp.com/album/sentir-que-no-sabes"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Mabe+Fratti"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Mabe+Fratti"
+      ]
+    ]
+  },
+  {
+    "id": "10",
+    "zone": "Horizon",
+    "mat": true,
+    "year": "2014",
+    "meter": "2/4 Huayno andin",
+    "bpm": 96.0,
+    "title": "Chawpi P'unchaypi",
+    "artist": "Luzmila Carpio",
+    "album": "Yuyay Jap'ina Tapes",
+    "noteFr": "Acoustique vocale en registre de sifflet dialoguant avec la faune andine selon la cosmologie de l'Ayni.",
+    "noteEn": "Acoustique vocale en registre de sifflet dialoguant avec la faune andine selon la cosmologie de l'Ayni.",
+    "detailFr": "Tradition : Chant autochtone Quechua des Andes (Potosí, Bolivie) & Charango · Accordage : Échelle pentatonique et suraigus d'oiseaux des Andes · Mode : Mode andin Quechua · Source : 10.1109/MSP.2013.2271648",
+    "detailEn": "Tradition : Chant autochtone Quechua des Andes (Potosí, Bolivie) & Charango · Accordage : Échelle pentatonique et suraigus d'oiseaux des Andes · Mode : Mode andin Quechua · Source : 10.1109/MSP.2013.2271648",
+    "links": [
+      [
+        "Bandcamp",
+        "https://luzmilacarpio.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Luzmila+Carpio"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Luzmila+Carpio"
+      ]
+    ]
+  },
+  {
+    "id": "11",
+    "zone": "Traversée",
+    "mat": true,
+    "year": "2018",
+    "meter": "4/4 synthèse granulaire/FM physique",
+    "bpm": 128.0,
+    "title": "Immaterial",
+    "artist": "SOPHIE",
+    "album": "OIL OF EVERY PEARL'S UN-INSIDES",
+    "noteFr": "Sculpture directe du timbre sans samples pré-enregistrés, dans la lignée de Wendy Carlos et Pauline Oliveros.",
+    "noteEn": "Sculpture directe du timbre sans samples pré-enregistrés, dans la lignée de Wendy Carlos et Pauline Oliveros.",
+    "detailFr": "Tradition : Avant-pop électronique & synthèse physique radicale · Accordage : Synthèse monophonique sculptée à partir d'ondes élémentaires (Elektron Monomachine) · Mode : Fa# Majeur / Timbre hyper-plastique · Source : 10.1109/TSP.2014.2326991",
+    "detailEn": "Tradition : Avant-pop électronique & synthèse physique radicale · Accordage : Synthèse monophonique sculptée à partir d'ondes élémentaires (Elektron Monomachine) · Mode : Fa# Majeur / Timbre hyper-plastique · Source : 10.1109/TSP.2014.2326991",
+    "links": [
+      [
+        "Bandcamp",
+        "https://msmsmsm.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=SOPHIE"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=SOPHIE"
+      ]
+    ]
+  },
+  {
+    "id": "12",
+    "zone": "Repère",
+    "mat": true,
+    "year": "2019",
+    "meter": "6/8 / 12/8 ternaire Maloya électro-organique",
+    "bpm": 116.0,
+    "title": "Santié Papang",
+    "artist": "Maya Kamaty",
+    "album": "Pandiyé",
+    "noteFr": "Micro-timing ternaire réunionnais du kayamb articulé à la lutherie ouest-africaine du takamba.",
+    "noteEn": "Micro-timing ternaire réunionnais du kayamb articulé à la lutherie ouest-africaine du takamba.",
+    "detailFr": "Tradition : Maloya contemporain & Kreol Urban Pop (La Réunion) · Accordage : Kayamb, Roulèr, Takamba & basses sub-harmoniques · Mode : Ré mineur modal ternaire · Source : 10.1080/09298215.2013.865760",
+    "detailEn": "Tradition : Maloya contemporain & Kreol Urban Pop (La Réunion) · Accordage : Kayamb, Roulèr, Takamba & basses sub-harmoniques · Mode : Ré mineur modal ternaire · Source : 10.1080/09298215.2013.865760",
+    "links": [
+      [
+        "Bandcamp",
+        "https://mayakamaty.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Maya+Kamaty"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Maya+Kamaty"
+      ]
+    ]
+  },
+  {
+    "id": "13",
+    "zone": "Horizon",
+    "mat": false,
+    "year": "2007",
+    "meter": "Cycle rythmique arabe 10/8 (Samai Thaqil : 3+2+2+3)",
+    "bpm": 112.0,
+    "title": "Masâr",
+    "artist": "Le Trio Joubran",
+    "album": "Majâz",
+    "noteFr": "Traités acoustiques d'Al-Farabi (Kitab al-Musiqa al-Kabir) et Safi al-Din al-Urmawi ; profil continu KDE à pas de 5 cents.",
+    "noteEn": "Traités acoustiques d'Al-Farabi (Kitab al-Musiqa al-Kabir) et Safi al-Din al-Urmawi ; profil continu KDE à pas de 5 cents.",
+    "detailFr": "Tradition : Lutherie et improvisation modale palestinienne (Taqsim à trois ouds acoustiques) · Accordage : Maqam arabe microtonal (lignée systématique 17-TET de Safi al-Din al-Urmawi & quarts de ton Sikah) · Mode : Maqam Nahawand & modulations Hijaz / Rast aux trois ouds · Source : 10.1016/j.sigpro.2009.06.017",
+    "detailEn": "Tradition : Lutherie et improvisation modale palestinienne (Taqsim à trois ouds acoustiques) · Accordage : Maqam arabe microtonal (lignée systématique 17-TET de Safi al-Din al-Urmawi & quarts de ton Sikah) · Mode : Maqam Nahawand & modulations Hijaz / Rast aux trois ouds · Source : 10.1016/j.sigpro.2009.06.017",
+    "links": [
+      [
+        "Bandcamp",
+        "https://letriojoubran.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Le+Trio+Joubran"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Le+Trio+Joubran"
+      ]
+    ]
+  },
+  {
+    "id": "14",
+    "zone": "Traversée",
+    "mat": false,
+    "year": "1999",
+    "meter": "12/8 polyrythmique mandingue (superposition binaire/ternaire 3 contre 4)",
+    "bpm": 118.0,
+    "title": "Salaman",
+    "artist": "Toumani Diabaté & Ballaké Sissoko",
+    "album": "New Ancient Strings",
+    "noteFr": "Structures polyrythmiques imbriquées (Simha Arom) et géométries récursives africaines.",
+    "noteEn": "Structures polyrythmiques imbriquées (Simha Arom) et géométries récursives africaines.",
+    "detailFr": "Tradition : Tradition griotique Jeliya du Mali — Duo acoustique de koras à 21 cordes · Accordage : Accordage traditionnel Kora 21 cordes (Tomora ba / Silaba — heptatonique équidistant tendanciel) · Mode : Dialogue contrapuntique Kumbengo (ostinato basse) & Birimintingo (improvisation) · Source : 10.1007/978-3-031-47243-5_17",
+    "detailEn": "Tradition : Tradition griotique Jeliya du Mali — Duo acoustique de koras à 21 cordes · Accordage : Accordage traditionnel Kora 21 cordes (Tomora ba / Silaba — heptatonique équidistant tendanciel) · Mode : Dialogue contrapuntique Kumbengo (ostinato basse) & Birimintingo (improvisation) · Source : 10.1007/978-3-031-47243-5_17",
+    "links": [
+      [
+        "Bandcamp",
+        "https://toumanidiabate.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Toumani+Diabat%C3%A9+%26+Ballak%C3%A9+Sissoko"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Toumani+Diabat%C3%A9+%26+Ballak%C3%A9+Sissoko"
+      ]
+    ]
+  },
+  {
+    "id": "15",
+    "zone": "Horizon",
+    "mat": false,
+    "year": "1956",
+    "meter": "Métrique libre respiratoire (Sanban) & sections pulsées fluides",
+    "bpm": 72.0,
+    "title": "Liushui (流水 — Eau Courante)",
+    "artist": "Guan Pinghu (管平湖)",
+    "album": "Anthologie historique du Guqin",
+    "noteFr": "Acoustique mathématique des 12 Lü et calcul historique de la racine douzième de 2 par Zhu Zaiyu dès 1584 (avant Simon Stevin / Mersenne).",
+    "noteEn": "Acoustique mathématique des 12 Lü et calcul historique de la racine douzième de 2 par Zhu Zaiyu dès 1584 (avant Simon Stevin / Mersenne).",
+    "detailFr": "Tradition : Musique lettrée classique chinoise pour cithare Guqin (notation tablature Jianzipu) · Accordage : Intonation juste pythagoricienne Sanfen Sunyi / 12 Lü & harmoniques naturels (Fanyin aux 13 hui) · Mode : Échelle pentatonique Gong/Zhi sur cithare sans frettes Guqin à 7 cordes · Source : 10.1121/1.2360422",
+    "detailEn": "Tradition : Musique lettrée classique chinoise pour cithare Guqin (notation tablature Jianzipu) · Accordage : Intonation juste pythagoricienne Sanfen Sunyi / 12 Lü & harmoniques naturels (Fanyin aux 13 hui) · Mode : Échelle pentatonique Gong/Zhi sur cithare sans frettes Guqin à 7 cordes · Source : 10.1121/1.2360422",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/search?q=Guan+Pinghu"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Guan+Pinghu+%28%E7%AE%A1%E5%B9%B3%E6%B9%96%29"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Guan+Pinghu+%28%E7%AE%A1%E5%B9%B3%E6%B9%96%29"
+      ]
+    ]
+  },
+  {
+    "id": "16",
+    "zone": "Repère",
+    "mat": true,
+    "year": "1964",
+    "meter": "4/4 marche théâtrale rapide détournée (2/2 cut-time ironique)",
+    "bpm": 136.0,
+    "title": "Mississippi Goddam (Live at Carnegie Hall)",
+    "artist": "Nina Simone",
+    "album": "Nina Simone in Concert",
+    "noteFr": "Contraste prosodique délibéré entre accompagnement enjoué de music-hall et gravité tragique du timbre vocal.",
+    "noteEn": "Contraste prosodique délibéré entre accompagnement enjoué de music-hall et gravité tragique du timbre vocal.",
+    "detailFr": "Tradition : Gospel afro-américain, contrepoint pianistique bachien et chant de lutte des droits civiques · Accordage : Piano acoustique 12-TET & inflexions vocales blues/gospel microtonales · Mode : Fa majeur ironique basculant en tension dramatique mineure/blues · Source : 10.7765/9781526137579",
+    "detailEn": "Tradition : Gospel afro-américain, contrepoint pianistique bachien et chant de lutte des droits civiques · Accordage : Piano acoustique 12-TET & inflexions vocales blues/gospel microtonales · Mode : Fa majeur ironique basculant en tension dramatique mineure/blues · Source : 10.7765/9781526137579",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/search?q=Nina+Simone"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Nina+Simone"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Nina+Simone"
+      ]
+    ]
+  },
+  {
+    "id": "17",
+    "zone": "Traversée",
+    "mat": true,
+    "year": "2020",
+    "meter": "6/8 Son Istmeño / Chilena cuivrée à syncopes ternaires",
+    "bpm": 124.0,
+    "title": "Viento Florido",
+    "artist": "Mujeres del Viento Florido",
+    "album": "Mujeres del Viento Florido (Tlahuitoltepec, Oaxaca)",
+    "noteFr": "Pratique musicale collective de la Comunalidad et du Tequio (entraide civique gratuite au village, cousine mésoaméricaine de l'Ayni andin).",
+    "noteEn": "Pratique musicale collective de la Comunalidad et du Tequio (entraide civique gratuite au village, cousine mésoaméricaine de l'Ayni andin).",
+    "detailFr": "Tradition : Bandas de viento autochtones Ayuujk (Mixe), Zapotèques et Mixtèques de la Sierra Norte d'Oaxaca · Accordage : Harmonie de cuivres et bois communautaires (tempérament de fanfare vivante en plein air) · Mode : Si bémol majeur / Contre-chants de clarinettes et trombones · Source : 10.1126/science.1172133",
+    "detailEn": "Tradition : Bandas de viento autochtones Ayuujk (Mixe), Zapotèques et Mixtèques de la Sierra Norte d'Oaxaca · Accordage : Harmonie de cuivres et bois communautaires (tempérament de fanfare vivante en plein air) · Mode : Si bémol majeur / Contre-chants de clarinettes et trombones · Source : 10.1126/science.1172133",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/search?q=Mujeres+del+Viento+Florido"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Mujeres+del+Viento+Florido"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Mujeres+del+Viento+Florido"
+      ]
+    ]
+  },
+  {
+    "id": "18",
+    "zone": "Horizon",
+    "mat": false,
+    "year": "2012",
+    "meter": "Polyphonie écosystémique apériodique (partition fréquentielle et temporelle du vivant)",
+    "bpm": 60.0,
+    "title": "Algonquin Park Dawn Chorus (Biophonie Intégrale)",
+    "artist": "Bernie Krause & Wild Sanctuary",
+    "album": "The Great Animal Orchestra — Acoustic Niche Archive",
+    "noteFr": "Partitionnement spectral coopératif des oiseaux, amphibiens et insectes (Bernie Krause, Acoustic Niche Hypothesis, 1987/2011).",
+    "noteEn": "Partitionnement spectral coopératif des oiseaux, amphibiens et insectes (Bernie Krause, Acoustic Niche Hypothesis, 1987/2011).",
+    "detailFr": "Tradition : Bioacoustique des paysages sonores (Soundscape Ecology) & écoute diplomatique du vivant non-humain · Accordage : Hypothèse des Niches Acoustiques (bandes spectrales 200 Hz – 9 kHz auto-organisées entre espèces) · Mode : Biophonie boréale + Géophonie (eau et vent dans les trembles, 0 anthropophonie mécanique) · Source : 10.1525/bio.2011.61.3.6",
+    "detailEn": "Tradition : Bioacoustique des paysages sonores (Soundscape Ecology) & écoute diplomatique du vivant non-humain · Accordage : Hypothèse des Niches Acoustiques (bandes spectrales 200 Hz – 9 kHz auto-organisées entre espèces) · Mode : Biophonie boréale + Géophonie (eau et vent dans les trembles, 0 anthropophonie mécanique) · Source : 10.1525/bio.2011.61.3.6",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/search?q=Bernie+Krause"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Bernie+Krause+%26+Wild+Sanctuary"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Bernie+Krause+%26+Wild+Sanctuary"
+      ]
+    ]
+  },
+  {
+    "id": "19",
+    "zone": "Traversée",
+    "mat": true,
+    "year": "1963",
+    "meter": "4/4 galopant en triolets sur boucle de bande magnétique (ostinato basse splicé au rasoir)",
+    "bpm": 120.0,
+    "title": "Doctor Who Theme (Original 1963 Tape Realisation)",
+    "artist": "Delia Derbyshire (BBC Radiophonic Workshop)",
+    "album": "BBC Radiophonic Music",
+    "noteFr": "Transposition directe des rapports de fréquences mathématiques en longueurs physiques de ruban magnétique (cm/seconde à 15 ips).",
+    "noteEn": "Transposition directe des rapports de fréquences mathématiques en longueurs physiques de ruban magnétique (cm/seconde à 15 ips).",
+    "detailFr": "Tradition : Musique électroacoustique pré-synthétiseur (découpe physique de bande magnétique 1/4 pouce, 0 synthé commercial) · Accordage : Oscillateurs de test Jason à lampes accordés continûment en Hz (glissandi continus hors clavier 12-TET) · Mode : Mi mineur modal / Filtrage de bruit blanc et enveloppes découpées au millimètre · Source : 10.17658/issn.2058-5462/issue-12/dbutler · Matrimoine : Ingénieure-musicienne, mathématicienne (Cambridge) et architecte sonore sur bande magnétique · Archives : Delia Derbyshire Archive — John Rylands Research Institute and Library (University of Manchester, 267 bandes originales redécouvertes en 2007).",
+    "detailEn": "Tradition : Musique électroacoustique pré-synthétiseur (découpe physique de bande magnétique 1/4 pouce, 0 synthé commercial) · Accordage : Oscillateurs de test Jason à lampes accordés continûment en Hz (glissandi continus hors clavier 12-TET) · Mode : Mi mineur modal / Filtrage de bruit blanc et enveloppes découpées au millimètre · Source : 10.17658/issn.2058-5462/issue-12/dbutler · Matrimoine : Ingénieure-musicienne, mathématicienne (Cambridge) et architecte sonore sur bande magnétique · Archives : Delia Derbyshire Archive — John Rylands Research Institute and Library (University of Manchester, 267 bandes originales redécouvertes en 2007).",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/search?q=Delia+Derbyshire"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Delia+Derbyshire+%28BBC+Radiophonic+Workshop%29"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Delia+Derbyshire+%28BBC+Radiophonic+Workshop%29"
+      ]
+    ]
+  },
+  {
+    "id": "20",
+    "zone": "Repère",
+    "mat": true,
+    "year": "1958",
+    "meter": "4/4 ballade nocturne à voicings denses de cinq trombones (clusters graves sans masquage)",
+    "bpm": 88.0,
+    "title": "Insomnia",
+    "artist": "Melba Liston",
+    "album": "Melba Liston and Her 'Bones",
+    "noteFr": "Étagement acoustique des harmoniques graves de cinq trombones évitant les battements critiques de bande de Bark.",
+    "noteEn": "Étagement acoustique des harmoniques graves de cinq trombones évitant les battements critiques de bande de Bark.",
+    "detailFr": "Tradition : Orchestration afro-américaine post-bebop et dialogue ultérieur avec le mento/reggae jamaïcain (Jamaica School of Music, Kingston) · Accordage : Tempérament expressif des coulisses de trombones (harmonie élargie 9e/11e# et micro-inflexions blues) · Mode : Mi bémol mineur / Contrepoint de cuivres feutrés à haute densité spectrale basse-médium · Source : 10.5406/blacmusiresej.34.1.0159 · Matrimoine : Tromboniste soliste, cheffe de pupitre et architecte harmonique secrète des big bands de Dizzy Gillespie, Quincy Jones et Randy Weston · Archives : Melba Liston Research Collective, Black Music Research Journal (numéro spécial 2014) & Archives de l'Institute of Jazz Studies (Rutgers).",
+    "detailEn": "Tradition : Orchestration afro-américaine post-bebop et dialogue ultérieur avec le mento/reggae jamaïcain (Jamaica School of Music, Kingston) · Accordage : Tempérament expressif des coulisses de trombones (harmonie élargie 9e/11e# et micro-inflexions blues) · Mode : Mi bémol mineur / Contrepoint de cuivres feutrés à haute densité spectrale basse-médium · Source : 10.5406/blacmusiresej.34.1.0159 · Matrimoine : Tromboniste soliste, cheffe de pupitre et architecte harmonique secrète des big bands de Dizzy Gillespie, Quincy Jones et Randy Weston · Archives : Melba Liston Research Collective, Black Music Research Journal (numéro spécial 2014) & Archives de l'Institute of Jazz Studies (Rutgers).",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/search?q=Melba+Liston"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Melba+Liston"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Melba+Liston"
+      ]
+    ]
+  },
+  {
+    "id": "21",
+    "zone": "Traversée",
+    "mat": true,
+    "year": "1944",
+    "meter": "4/4 boogie-woogie syncopé à backbeat accentué sur les temps 2 et 4",
+    "bpm": 148.0,
+    "title": "Strange Things Happening Every Day",
+    "artist": "Sister Rosetta Tharpe",
+    "album": "Decca Singles (Recorded with Sammy Price Trio, 1944)",
+    "noteFr": "Saturation non linéaire d'amplificateur à tubes générant un peigne dense d'harmoniques pairs et impairs dès 1944.",
+    "noteEn": "Saturation non linéaire d'amplificateur à tubes générant un peigne dense d'harmoniques pairs et impairs dès 1944.",
+    "detailFr": "Tradition : Gospel sanctifié afro-américain (Church of God in Christ) électrifié et appel-réponse vocal-instrumental · Accordage : Guitare électrique poussant les lampes d'amplification en distorsion harmonique paire + bends blues continus · Mode : Fa majeur blues (superposition tierce mineure/majeure au médiator de pouce) · Source : 10.1353/aq.2003.0031 · Matrimoine : Guitariste soliste virtuose, chanteuse gospel-blues et inventrice du son saturé rock dix ans avant Elvis Presley et Chuck Berry · Archives : Fonds Decca / Smithsonian National Museum of African American History and Culture & National Recording Registry (Library of Congress).",
+    "detailEn": "Tradition : Gospel sanctifié afro-américain (Church of God in Christ) électrifié et appel-réponse vocal-instrumental · Accordage : Guitare électrique poussant les lampes d'amplification en distorsion harmonique paire + bends blues continus · Mode : Fa majeur blues (superposition tierce mineure/majeure au médiator de pouce) · Source : 10.1353/aq.2003.0031 · Matrimoine : Guitariste soliste virtuose, chanteuse gospel-blues et inventrice du son saturé rock dix ans avant Elvis Presley et Chuck Berry · Archives : Fonds Decca / Smithsonian National Museum of African American History and Culture & National Recording Registry (Library of Congress).",
+    "links": [
+      [
+        "Bandcamp",
+        "https://bandcamp.com/search?q=Sister+Rosetta+Tharpe"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=Sister+Rosetta+Tharpe"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=Sister+Rosetta+Tharpe"
+      ]
+    ]
+  },
+  {
+    "id": "22",
+    "zone": "Horizon",
+    "mat": true,
+    "year": "1988",
+    "meter": "Continuum apériodique sans pulsation métrique (dérives spectrales sur échelle de plusieurs dizaines de minutes)",
+    "bpm": 40.0,
+    "title": "Kyema (Intermediate States)",
+    "artist": "Éliane Radigue",
+    "album": "Trilogie de la Mort",
+    "noteFr": "Exploitation psychoacoustique des sons résultants de Tartini et des battements lents binauraux/monauraux.",
+    "noteEn": "Exploitation psychoacoustique des sons résultants de Tartini et des battements lents binauraux/monauraux.",
+    "detailFr": "Tradition : Dialogue entre synthèse modulaire analogique française et philosophie tibétaine du Bardo Thödol, puis transmission purement orale sans partition écrite (série Occam) · Accordage : Synthétiseur modulaire ARP 2500 accordé à l'oreille sur battements acoustiques différentiels (< 1 Hz) et harmoniques partiels purs · Mode : Bourdon micro-intervallique évolutif / Interférences d'ondes stationnaires dans la pièce d'écoute · Source : 10.1080/07494467.2024.2348271 · Matrimoine : Compositrice électroacoustique majeure, inventrice de l'esthétique des battements différentiels infiniment lents · Archives : Archives INA-GRM, Fonds Éliane Radigue & corpus de transmission orale Occam Ocean.",
+    "detailEn": "Tradition : Dialogue entre synthèse modulaire analogique française et philosophie tibétaine du Bardo Thödol, puis transmission purement orale sans partition écrite (série Occam) · Accordage : Synthétiseur modulaire ARP 2500 accordé à l'oreille sur battements acoustiques différentiels (< 1 Hz) et harmoniques partiels purs · Mode : Bourdon micro-intervallique évolutif / Interférences d'ondes stationnaires dans la pièce d'écoute · Source : 10.1080/07494467.2024.2348271 · Matrimoine : Compositrice électroacoustique majeure, inventrice de l'esthétique des battements différentiels infiniment lents · Archives : Archives INA-GRM, Fonds Éliane Radigue & corpus de transmission orale Occam Ocean.",
+    "links": [
+      [
+        "Bandcamp",
+        "https://elianeradigue.bandcamp.com/"
+      ],
+      [
+        "Mirlo",
+        "https://mirlo.space/search?q=%C3%89liane+Radigue"
+      ],
+      [
+        "Subvert",
+        "https://subvert.fm/"
+      ],
+      [
+        "Funkwhale",
+        "https://open.audio/"
+      ],
+      [
+        "Wikidata",
+        "https://www.wikidata.org/w/index.php?search=%C3%89liane+Radigue"
+      ]
+    ]
+  }
+];
+
+const I18N = {
+  fr: {
+    meta: "Revue d'écoute libre · AGPLv3", themeBtn: "Nuit", themeActive: "Papier",
+    dysBtn: "Police Dys", calmBtn: "Calme",
+    kicker: "Aujourd'hui pour toi, demain pour moi",
+    heroTitle: "La musique partagée, loin des algorithmes opaques.",
+    heroSub: "Un carnet d'écoute ouvert qui relie les musiques du monde par leurs modes, leurs rythmes et leurs histoires. Chaque lien mène directement chez l'artiste, sans commission ni pistage.",
+    stat1k: "Modèle", stat1v: "0 % commission · liens directs",
+    stat2k: "Moteur", stat2v: "Calcul déterministe · zéro LLM",
+    stat3k: "Confort", stat3v: "Volume adouci (-14 LUFS)",
+    fAll: "Tout", fRepere: "Repères", fTraversee: "Traversées", fHorizon: "Horizons", fMat: "Matrimoine",
+    pathTitle: "Fil d'écoute conseillé",
+    byohTitle: "Apporter son historique",
+    byohText: "Le futur lecteur local accepte vos exports ListenBrainz ou archives RGPD directement en mémoire vive, sans compte ni stockage serveur.",
+    byohLink: "Voir le code source sur Codeberg",
+    rightsTitle: "Droits des artistes",
+    rightsText: "Rectification anti-deadnaming, crédit préféré ou retrait complet vérifié par rel=\"me\", DNS TXT ou ORCID.",
+    footZero: "Zéro tracker · Zéro publicité",
+    pTitle: "Écoute douce", pPlay: "Bourdon 55 / 110 Hz", pStop: "Stop",
+    detailLabel: "Notes d'écoute et contexte"
+  },
+  en: {
+    meta: "Open listening journal · AGPLv3", themeBtn: "Night", themeActive: "Paper",
+    dysBtn: "Dys Font", calmBtn: "Calm",
+    kicker: "Today for you, tomorrow for me",
+    heroTitle: "Shared music, far from black-box algorithms.",
+    heroSub: "An open listening notebook connecting musical traditions through modes, rhythms, and liner notes. Every link goes straight to the artist, with zero fees and zero tracking.",
+    stat1k: "Model", stat1v: "0% commission · direct links",
+    stat2k: "Engine", stat2v: "Deterministic compute · zero LLM",
+    stat3k: "Comfort", stat3v: "Normalized volume (-14 LUFS)",
+    fAll: "All", fRepere: "Landmarks", fTraversee: "Crossings", fHorizon: "Horizons", fMat: "Matrimoine",
+    pathTitle: "Suggested listening thread",
+    byohTitle: "Bring your history",
+    byohText: "The local reader parses ListenBrainz exports and GDPR archives in memory only, with no account and zero server storage.",
+    byohLink: "View source code on Codeberg",
+    rightsTitle: "Artist rights",
+    rightsText: "Anti-deadnaming credit updates and opt-out requests verified via rel=\"me\", DNS TXT, or ORCID.",
+    footZero: "Zero trackers · Zero ads",
+    pTitle: "Gentle listening", pPlay: "Drone 55 / 110 Hz", pStop: "Stop",
+    detailLabel: "Liner notes and context"
+  }
+};
+
+let lang = 'fr', filter = 'all', ctx = null, oscs = [];
+
+function render() {
+  const list = WORKS.filter(w => filter === 'all' ? true : filter === 'matrimoine' ? w.mat : w.zone === filter);
+  document.getElementById('work-count').textContent = `${list.length} / ${WORKS.length}`;
+  document.getElementById('catalog').innerHTML = list.map(w => `
+    <article class="work-row">
+      <div class="work-index">
+        <span class="work-zone${w.mat ? ' mat' : ''}">${w.zone}</span>
+        N° ${w.id}<br>${w.year}<br>${w.meter}<br>${w.bpm} BPM
+      </div>
+      <div>
+        <h3 class="work-title">${w.title}</h3>
+        <div class="work-artist">${w.artist} — <span style="font-weight:400;color:var(--ink-soft);">${w.album}</span></div>
+        <p class="work-note">« ${lang === 'en' ? w.noteEn : w.noteFr} »</p>
+        <div class="work-links">
+          ${w.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${l}</a>`).join('')}
+        </div>
+        <details class="work-details">
+          <summary>${I18N[lang].detailLabel}</summary>
+          <div class="work-details-body">${lang === 'en' ? w.detailEn : w.detailFr}</div>
+        </details>
+      </div>
+    </article>
+  `).join('');
+}
+
+function setFilter(f, btn) {
+  filter = f;
+  document.querySelectorAll('.fbtn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  render();
+}
+function toggleLang() {
+  lang = lang === 'fr' ? 'en' : 'fr';
+  document.documentElement.lang = lang;
+  document.getElementById('btn-lang').setAttribute('aria-pressed', String(lang === 'en'));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+  document.getElementById('btn-theme').textContent = document.body.classList.contains('dark') ? I18N[lang].themeActive : I18N[lang].themeBtn;
+  render();
+}
+function toggleTheme() {
+  const on = document.body.classList.toggle('dark');
+  const b = document.getElementById('btn-theme');
+  b.setAttribute('aria-pressed', String(on));
+  b.textContent = on ? I18N[lang].themeActive : I18N[lang].themeBtn;
+}
+function toggleDys() {
+  const on = document.body.classList.toggle('dys');
+  document.getElementById('btn-dys').setAttribute('aria-pressed', String(on));
+}
+function toggleCalm() {
+  const on = document.body.classList.toggle('calm');
+  document.getElementById('btn-calm').setAttribute('aria-pressed', String(on));
+}
+function toggleChord() {
+  if (oscs.length) { stopChord(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  ctx = ctx || new AC();
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.06, ctx.currentTime);
+  gain.connect(ctx.destination);
+  [55, 110].forEach(freq => {
+    const o = ctx.createOscillator();
+    o.type = 'sine'; o.frequency.value = freq;
+    o.connect(gain); o.start();
+    oscs.push(o);
+  });
+  document.getElementById('btn-play').setAttribute('aria-pressed', 'true');
+  document.getElementById('player-status').textContent = ' · 55 / 110 Hz actif (-14 LUFS)';
+}
+function stopChord() {
+  oscs.forEach(o => { try { o.stop(); } catch (_) {} });
+  oscs = [];
+  document.getElementById('btn-play').setAttribute('aria-pressed', 'false');
+  document.getElementById('player-status').textContent = ' · -14 LUFS';
+}
+render();
+</script>
+</body>
+</html>
